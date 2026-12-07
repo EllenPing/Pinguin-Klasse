@@ -495,7 +495,7 @@ body{
   id="pinguinSchal"
   src="D9B68FEA-F9B2-4298-BA03-CBFA6B394E6F.png"
   alt="Blauer Schal"
-  style="display:block; position:absolute; width:65px; left:25px; top:29px; z-index:5;"
+  style="display:none; position:absolute; width:65px; left:25px; top:29px; z-index:5;"
 >
   </div>
 <img
@@ -517,7 +517,7 @@ body{
   id="robbenMuetze"
   src="60ACDBB7-68F4-44FC-8B8D-E7B1A9763835.png"
   alt="Weihnachtsmütze"
-  style="display:block; position:absolute; width:60px; left:78px; top:-5px; z-index:5;"
+  style="display:none; position:absolute; width:60px; left:65px; top:-18px; z-index:5;"
 >
 </div>
 
@@ -1087,7 +1087,8 @@ if(erfolgreicheWochen >= 6){
   document.getElementById("adventskranz").style.display = "block";
 }
     if(erfolgreicheWochen >= 7){
-  document.getElementById("nikolausstiefel").style.display = "block";
+  document.getElementById("pinguinSchal").style.display = "block";
+  document.getElementById("robbenMuetze").style.display = "block";
 }
     document.getElementById("wochenTitel").textContent =
       "Wir haben unser Wochenziel erreicht! ❄️";
@@ -1380,10 +1381,10 @@ if (erfolgreicheWochen >= 5) {
 if (erfolgreicheWochen >= 6) {
   document.getElementById("adventskranz").style.display = "block";
 }
-    if (erfolgreicheWochen >= 7) {
-  document.getElementById("nikolausstiefel").style.display = "block";
-}
-    console.log("Supabase-Zustand vollständig geladen:", state);
+if (erfolgreicheWochen >= 7) {
+  document.getElementById("pinguinSchal").style.display = "block";
+  document.getElementById("robbenMuetze").style.display = "block";
+}    console.log("Supabase-Zustand vollständig geladen:", state);
 
   } catch (error) {
     console.error("Supabase-Verbindungsfehler:", error);

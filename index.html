@@ -520,7 +520,12 @@ body{
   style="display:none; position:absolute; width:55px; left:59px; top:-15px; transform:rotate(8deg); z-index:5;"
 >
 </div>
-
+<img
+  id="orca"
+  src="8CA8A5F8-A7A3-4B03-898B-8C4DA4C16F32.png"
+  alt="Orca"
+  style="display:none; position:fixed; left:32%; top:65%; width:200px; z-index:3;"
+>
 
 <!-- TITEL + WOCHENZIEL -->
 
@@ -1090,6 +1095,9 @@ if(erfolgreicheWochen >= 6){
   document.getElementById("pinguinSchal").style.display = "block";
   document.getElementById("robbenMuetze").style.display = "block";
 }
+    if(erfolgreicheWochen >= 8){
+  document.getElementById("orca").style.display = "block";
+}
     document.getElementById("wochenTitel").textContent =
       "Wir haben unser Wochenziel erreicht! ❄️";
 
@@ -1384,7 +1392,10 @@ if (erfolgreicheWochen >= 6) {
 if (erfolgreicheWochen >= 7) {
   document.getElementById("pinguinSchal").style.display = "block";
   document.getElementById("robbenMuetze").style.display = "block";
-}    console.log("Supabase-Zustand vollständig geladen:", state);
+}   if (erfolgreicheWochen >= 8) {
+  document.getElementById("orca").style.display = "block";
+} 
+    console.log("Supabase-Zustand vollständig geladen:", state);
 
   } catch (error) {
     console.error("Supabase-Verbindungsfehler:", error);

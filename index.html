@@ -505,6 +505,33 @@ body{
   100% { transform:translateX(-2%) scaleY(.95); opacity:.7; }
 }
 
+/* WEIHNACHTSMANN (22.12.–06.01.) */
+
+#weihnachtsmann{
+  display:none;
+  position:fixed;
+  left:50%;
+  top:11%;
+  width:300px;
+  margin-left:-150px;
+  z-index:7;
+  pointer-events:none;
+  animation:
+    anflug 7s ease-out both,
+    schweben 3s ease-in-out 7s infinite alternate;
+}
+
+@keyframes anflug{
+  0%   { transform:translate(110vw,-6vh) rotate(-6deg); }
+  70%  { transform:translate(-2vw,1vh) rotate(2deg); }
+  100% { transform:translate(0,0) rotate(0deg); }
+}
+
+@keyframes schweben{
+  0%   { transform:translate(0,0); }
+  100% { transform:translate(0,-10px); }
+}
+
 </style>
 </head>
 
@@ -617,7 +644,6 @@ body{
   id="weihnachtsmann"
   src="weihnachtsmann.png"
   alt="Weihnachtsmann mit Schlitten"
-  style="display:none; position:fixed; left:45%; top:30%; width:260px; z-index:3;"
 >
 
 <div id="polarlicht">
@@ -1615,10 +1641,17 @@ function vollbildAus() {
   }
 })();
 
-// WEIHNACHTSMANN: erscheint automatisch ab Dienstag, 22.12.2026
-if (new Date() >= new Date(2026, 11, 22)) {
-  document.getElementById("weihnachtsmann").style.display = "block";
-}
+// WEIHNACHTSMANN: 22.12.2026 bis 06.01.2027
+// Er fliegt beim Öffnen von rechts herein, das Wochenziel ist so lange ausgeblendet.
+(function(){
+  const heute = new Date();
+  const start = new Date(2026, 11, 22);
+  const ende  = new Date(2027, 0, 7);
+  if (heute >= start && heute < ende) {
+    document.getElementById("weihnachtsmann").style.display = "block";
+    document.querySelector(".ziel").style.display = "none";
+  }
+})();
 
 // 4. ADVENTSKERZE (Schalter ganz oben im Code)
 if (VIERTE_KERZE_AN) {

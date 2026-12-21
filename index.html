@@ -541,6 +541,46 @@ body{
   transform-origin:50% 100%;
 }
 
+/* FERIENGRUSS (ab Dienstag, 22.12., nach der 4. Stunde) */
+
+.tage, .stunden{
+  transition:opacity 1.5s ease;
+}
+
+body.ferien .tage,
+body.ferien .stunden{
+  opacity:0;
+  pointer-events:none;
+}
+
+#ferienGruss{
+  position:fixed;
+  left:50%;
+  top:31%;
+  transform:translateX(-50%);
+  z-index:6;
+  width:min(80%,760px);
+  padding:20px 30px;
+  box-sizing:border-box;
+  text-align:center;
+  background:rgba(255,255,255,.82);
+  border:3px solid rgba(255,255,255,.95);
+  border-radius:30px;
+  box-shadow:0 8px 24px rgba(30,88,120,.18);
+  color:#174b6b;
+  font-weight:700;
+  font-size:clamp(26px,3.4vw,46px);
+  line-height:1.25;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 2s ease 1s;
+}
+
+body.ferien #ferienGruss{
+  opacity:1;
+  visibility:visible;
+}
+
 </style>
 </head>
 
@@ -662,6 +702,10 @@ body{
 </div>
 
 <div id="schneefall"></div>
+
+<div id="ferienGruss">
+  Schöne Ferien<br>und frohe Weihnachten.
+</div>
 
 <!-- TITEL + WOCHENZIEL -->
 
@@ -1072,6 +1116,7 @@ if(ausgewaehlteStunde !== null){
   ausgewaehlteStunde = null;
   schliesseReflexion();
   pruefeStundenTag();
+  pruefeFerien();
   speichereSupabaseState();
   return;
 }
@@ -1555,6 +1600,7 @@ if (erfolgreicheWochen >= 9) {
 if (erfolgreicheWochen >= 10) {
   document.getElementById("polarlicht").style.display = "block";
 } 
+    pruefeFerien();
     console.log("Supabase-Zustand vollständig geladen:", state);
 
   } catch (error) {
@@ -1649,6 +1695,29 @@ function vollbildAus() {
     schnee.appendChild(f);
   }
 })();
+
+// FERIENGRUSS
+// 22.12.2026: erscheint, sobald am DI alle 4 Stunden bewertet sind.
+// 23.12.2026 bis 06.01.2027: sofort beim Öffnen.
+function pruefeFerien(){
+  const heute = new Date();
+  const letzterSchultag = new Date(2026, 11, 22);
+  const ersterFerientag = new Date(2026, 11, 23);
+  const schulstart = new Date(2027, 0, 7);
+
+  if (heute < letzterSchultag || heute >= schulstart) return;
+
+  let ferienAn = heute >= ersterFerientag;
+
+  if (!ferienAn && aktuellerStundenTag === "DI") {
+    ferienAn = Array.from(document.querySelectorAll(".stundenErgebnis"))
+      .every(feld => feld.dataset.symbol);
+  }
+
+  if (ferienAn) {
+    document.body.classList.add("ferien");
+  }
+}
 
 // WEIHNACHTSMANN: 22.12.2026 bis 06.01.2027
 // Er fliegt beim Öffnen von rechts herein, das Wochenziel ist so lange ausgeblendet.
